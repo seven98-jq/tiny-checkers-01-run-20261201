@@ -70,8 +70,13 @@ class E:
   s.n+=1
   if s.n>30000:raise A
   if n>=40:return 0
-  k=(tuple(B),w,n);y=s.t.get(k)
-  if y and y[0]>=d:return y[1]
+  k=(tuple(B),w,n);y=s.t.get(k);m=0
+  if y and y[0]>=d:
+   if y[2]==0:return y[1]
+   if y[2]==1:a=max(a,y[1])
+   else:b=min(b,y[1])
+   if a>=b:return y[1]
+   m=y[3]
   if d<=0:
    z=ev(B)if w==0 else-ev(B);z+=5
    if z>=b:return z
@@ -79,8 +84,8 @@ class E:
    c=[]
    for i,q in enumerate(B):
     if q and o(q)==w:jp(B,i,w,[i],[],c)
-   if not c:return z
-   c.sort(key=lambda t:s.od(B,t))
+   if not c:return z if g(B,w)else-10000
+   c.sort(key=lambda t:(t!=m,s.od(B,t)))
    for t in c:
     z=-s.sr(ap(B,t),1-w,-1,-b,-a,0)
     if z>=b:return z
@@ -88,20 +93,20 @@ class E:
    return a
   M=g(B,w)
   if not M:return -10000-d
-  M.sort(key=lambda t:s.od(B,t));V=-10**9
+  M.sort(key=lambda t:(t!=m,s.od(B,t)));V=-10**9;G=a;H=b;T=M[0]
   for t in M:
    z=-s.sr(ap(B,t),1-w,d-1,-b,-a,0 if t[1]else n+1)
-   if z>V:V=z
+   if z>V:V=z;T=t
    if V>a:a=V
    if a>=b:break
-  s.t[k]=(d,V);return V
+  s.t[k]=(d,V,0 if G<V<H else(1 if V>=H else 2),T);return V
  def ch(s,B,w,L,n):
   if len(L)==1:return L[0]
   s.t={};s.n=0;B0=L[0]
   for d in(2,4,6,8):
    try:
     z=[];a=-10**9
-    for t in sorted(L,key=lambda t:s.od(B,t)):
+    for t in sorted(L,key=lambda t:(t!=B0,s.od(B,t))):
      x=-s.sr(ap(B,t),1-w,d-1,-10**9,-a,0 if t[1]else n+1);z.append((x,t))
      if x>a:a=x
     z.sort(key=lambda x:-x[0]);B0=z[0][1]
